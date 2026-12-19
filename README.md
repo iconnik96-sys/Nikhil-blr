@@ -1,6 +1,6 @@
 # Bangalore Job Alert Bot
 
-Checks Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Hacker News ("Who is hiring?"), and optional Google Alerts RSS every hour (`0 * * * *`), keeps only Bangalore jobs with matching titles, and pings you on Telegram.
+Checks Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Hacker News ("Who is hiring?"), and optional Google Alerts RSS every 30 min (`*/30 * * * *`), keeps only Bangalore jobs with matching titles, and pings you on Telegram.
 
 ## Setup (15 min)
 1. Telegram: message `@BotFather` -> `/newbot` -> copy `BOT_TOKEN`.
@@ -11,7 +11,7 @@ Checks Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Hacker Ne
 4. Local check which company slugs work: `python alert.py --check`
    Remove `FAIL` ones or `bangalore=0` ones from `companies.json`.
 5. Actions tab -> `bangalore-job-alert` -> Run workflow. First run only indexes existing jobs
-   and sends "Bot started". After that you get only NEW jobs (hourly via cron `0 * * * *`).
+   and sends "Bot started". After that you get only NEW jobs (every 30 min via cron `*/30 * * * *`).
 
 ## Supported Platforms & How to Find Slugs (URL Patterns)
 Add verified slugs under the matching key in `companies.json`:

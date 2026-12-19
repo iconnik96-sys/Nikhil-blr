@@ -1,7 +1,7 @@
 name: bangalore-job-alert
 on:
   schedule:
-    - cron: "0 * * * *"      # every hour (GitHub may delay by a few minutes)
+    - cron: "*/30 * * * *"   # every 30 min (GitHub may delay by a few minutes)
   workflow_dispatch:
 permissions:
   contents: write
